@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Computer Science Program — Code Your Way Forward</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="#home">CS Program</a>
+      <button class="nav-toggle" aria-label="toggle navigation">☰</button>
+      <ul class="nav-list">
+        <li><a href="#home" class="nav-link" data-target="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-target="about">About</a></li>
+        <li><a href="#focus" class="nav-link" data-target="focus">Focus Areas</a></li>
+        <li><a href="#voices" class="nav-link" data-target="voices">Student Voices</a></li>
+        <li><a href="#campus" class="nav-link" data-target="campus">Campus Life</a></li>
+        <li><a href="#contact" class="nav-link" data-target="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1 class="headline clickable">Code Your Way Forward</h1>
+          <p class="lead">Computer Science is more than lines of code — it's a way to turn ideas into tools, solve real problems, and shape the world.</p>
+          <a class="btn" href="#about">Start Exploring</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-img">
+            <img src="assets/logo.png" alt="Team coding">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="about">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title clickable">Why Computer Science?</h2>
+          <p>Here, you learn how to design, test, and bring ideas to life. From small tools that ease daily tasks to systems that transform industries — we teach thinking that turns curiosity into real results. You will practice building, iterating, and working with others to solve problems that matter.</p>
+          <p class="muted">Practical projects, guided teamwork, and hands-on labs help you build a portfolio — not just a list of classes.</p>
+          <div class="why-img">
+            <img src="assets/why.png" alt="Team coding">
+        </div>
+      </div>
+    </section>
+    <section id="focus" class="focus">
+      <div class="container">
+        <h2 class="section-title clickable">Choose Your Direction</h2>
+        <p class="section-sub">Pick a path that suits your curiosity — each route teaches a practical set of skills and a project-driven mindset.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Artificial Intelligence</h3>
+            <p>Guide machines to learn, adapt, and assist in tackling real-world problems.</p>
+          </article>
+          <article class="card">
+            <h3>Cybersecurity</h3>
+            <p>Protect systems, data, and people in a world where information is vital.</p>
+          </article>
+          <article class="card">
+            <h3>Software Development</h3>
+            <p>Design and build apps and platforms that people rely on every day.</p>
+          </article>
+          <article class="card">
+            <h3>Data Science</h3>
+            <p>Turn raw data into insights that drive smarter decisions and products.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="voices" class="voices">
+      <div class="container">
+        <h2 class="section-title clickable">Hear from Our Students</h2>
+        <div class="testimonials">
+          <blockquote class="testi">
+            <p>“I used to wonder how apps were made — now I'm building ones that solve real problems.”</p>
+            <cite>— Student</cite>
+          </blockquote>
+          <blockquote class="testi">
+            <p>“Group projects pushed me to think larger and trust my ideas.”</p>
+            <cite>— Student</cite>
+          </blockquote>
+          <blockquote class="testi">
+            <p>“The lab work and hack nights made learning feel like a shared adventure.”</p>
+            <cite>— Student</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+    <section id="campus" class="campus">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title clickable">Life Beyond the Code</h2>
+          <p>Hackathons, clubs, research groups, and industry talks — campus life gives you the chance to apply what you learn and meet people who share your interests. Projects grow faster when you're part of a community.</p>
+        </div>
+        <div class="campus-img">
+          <img src="assets/prmsu2.png" alt="Team coding">
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title clickable">Get in Touch</h2>
+        <p>If you want to learn more, explore our program pages or arrange a tour. This site is an overview — reach out through your school's official contacts to connect with advisors and faculty.</p>
+        <p class="muted">No forms here — just honest information to help you decide.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Computer Science Program — Designed for Future Thinkers.</p>
+    </div>
+  </footer>
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    const navToggle = document.querySelector('.nav-toggle');
+    const navList = document.querySelector('.nav-list');
+    function setActive(link){
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      link.classList.add('clicked');
+      setTimeout(()=> link.classList.remove('clicked'), 600);
+    }
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        setActive(link);
+        if (navList.classList.contains('open')) navList.classList.remove('open');
+      });
+    });
+    navToggle.addEventListener('click', ()=> {
+      navList.classList.toggle('open');
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = entry.target.getAttribute('id');
+        const matchingLink = document.querySelector('.nav-link[data-target="' + id + '"]');
+        if(entry.isIntersecting){
+          setActive(matchingLink);
+        }
+      });
+    }, { root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+    document.querySelectorAll('.clickable').forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.add('glow');
+        setTimeout(()=> el.classList.remove('glow'), 700);
+      });
+    });
+    document.documentElement.style.scrollBehavior = 'smooth';
+  </script>
+</body>
+</html>
